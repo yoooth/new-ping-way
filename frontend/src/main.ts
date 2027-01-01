@@ -3,6 +3,7 @@ import { h } from "./util";
 import { mountDashboard } from "./dashboard";
 import { mountKiosk } from "./kiosk";
 import { mountSettings } from "./settings";
+import { mountTopology } from "./topologyview";
 
 const appRoot = document.getElementById("app")!;
 let teardown: (() => void) | null = null;
@@ -48,13 +49,14 @@ function navigate(path: string, push = true) {
     h(
       "header",
       { class: "topbar" },
-      h("img", { src: "/pingway-logo-white.png", alt: "pingway", class: "logo" }),
+      h("span", { class: "new-ping-way-brand" }, "New Ping Way"),
       h("span", { class: "conn-slot" }),
       h(
         "nav",
         { class: "nav" },
         clock,
         nav("Dashboard", "/"),
+        nav("Topology", "/topology"),
         nav("Settings", "/settings"),
         h("a", { href: "/kiosk" }, "Kiosk"),
       ),
@@ -64,7 +66,9 @@ function navigate(path: string, push = true) {
   container.append(page);
   appRoot.append(container);
 
-  if (path.startsWith("/settings")) {
+  if (path.startsWith("/topology")) {
+    teardown = mountTopology(page);
+  } else if (path.startsWith("/settings")) {
     teardown = mountSettings(page);
   } else {
     teardown = mountDashboard(page);

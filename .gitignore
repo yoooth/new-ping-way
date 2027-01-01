@@ -223,3 +223,7 @@ frontend/dist/*
 !frontend/dist/.gitkeep
 
 .DS_Store
+
+# Private topology and secrets
+**/*.local.json
+.env

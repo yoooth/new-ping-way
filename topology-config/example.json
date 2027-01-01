@@ -1,0 +1,460 @@
+{
+  "checks": [
+    {
+      "id": "monitor",
+      "label": "Local monitor heartbeat",
+      "kind": "local",
+      "sourceIP": null,
+      "target": null,
+      "enabled": true,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "switch1",
+      "label": "Site 1 switch management",
+      "kind": "icmp",
+      "sourceIP": null,
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "switch3",
+      "label": "Site 3 switch management",
+      "kind": "icmp",
+      "sourceIP": null,
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "switch2",
+      "label": "Site 2 switch management",
+      "kind": "icmp",
+      "sourceIP": null,
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "fiber13",
+      "label": "Fiber 13 local SFP port",
+      "kind": "snmp-port",
+      "sourceIP": null,
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "switchId": "switch1",
+      "ifIndex": null,
+      "communityEnv": "SNMP_READ_COMMUNITY"
+    },
+    {
+      "id": "fiber32",
+      "label": "Fiber 32 local SFP port",
+      "kind": "snmp-port",
+      "sourceIP": null,
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "switchId": "switch3",
+      "ifIndex": null,
+      "communityEnv": "SNMP_READ_COMMUNITY"
+    },
+    {
+      "id": "ap3",
+      "label": "Site 3 AP",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.138",
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "vlan11-gateway",
+      "label": "ISP A WAN gateway",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.10",
+      "target": "192.0.2.1",
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "vlan11-cf",
+      "label": "ISP A WAN via cf",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.10",
+      "target": "1.1.1.1",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": "192.0.2.1"
+    },
+    {
+      "id": "vlan11-google",
+      "label": "ISP A WAN via google",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.10",
+      "target": "8.8.8.8",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": "192.0.2.1"
+    },
+    {
+      "id": "vlan12-gateway",
+      "label": "ISP B WAN gateway",
+      "kind": "icmp",
+      "sourceIP": "198.51.100.10",
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "vlan12-cf",
+      "label": "ISP B WAN via cf",
+      "kind": "icmp",
+      "sourceIP": "198.51.100.10",
+      "target": "1.1.1.1",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    },
+    {
+      "id": "vlan12-google",
+      "label": "ISP B WAN via google",
+      "kind": "icmp",
+      "sourceIP": "198.51.100.10",
+      "target": "8.8.8.8",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    },
+    {
+      "id": "vlan101-gateway",
+      "label": "ISP A LAN gateway",
+      "kind": "icmp",
+      "sourceIP": "203.0.113.10",
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "vlan101-cf",
+      "label": "ISP A LAN via cf",
+      "kind": "icmp",
+      "sourceIP": "203.0.113.10",
+      "target": "1.1.1.1",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    },
+    {
+      "id": "vlan101-google",
+      "label": "ISP A LAN via google",
+      "kind": "icmp",
+      "sourceIP": "203.0.113.10",
+      "target": "8.8.8.8",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    },
+    {
+      "id": "vlan102-gateway",
+      "label": "ISP B LAN gateway",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.138",
+      "target": null,
+      "enabled": false,
+      "maxAgeMs": 15000
+    },
+    {
+      "id": "vlan102-cf",
+      "label": "ISP B LAN via cf",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.138",
+      "target": "1.1.1.1",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    },
+    {
+      "id": "vlan102-google",
+      "label": "ISP B LAN via google",
+      "kind": "icmp",
+      "sourceIP": "192.0.2.138",
+      "target": "8.8.8.8",
+      "enabled": false,
+      "maxAgeMs": 15000,
+      "expectedGateway": null
+    }
+  ],
+  "nodes": [
+    {
+      "id": "monitor-host",
+      "label": "Monitoring host",
+      "checks": [
+        "monitor"
+      ],
+      "requires": [],
+      "rule": "all"
+    },
+    {
+      "id": "switch1",
+      "label": "Site 1 Switch",
+      "checks": [
+        "switch1"
+      ],
+      "requires": [
+        "monitor-host"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "switch3",
+      "label": "Site 3 Switch",
+      "checks": [
+        "switch3"
+      ],
+      "requires": [
+        "fiber13"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "switch2",
+      "label": "Site 2 Switch",
+      "checks": [
+        "switch2"
+      ],
+      "requires": [
+        "fiber32"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "fiber13",
+      "label": "Fiber 1\u20133",
+      "checks": [
+        "fiber13"
+      ],
+      "requires": [
+        "switch1"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "fiber32",
+      "label": "Fiber 3\u20132",
+      "checks": [
+        "fiber32"
+      ],
+      "requires": [
+        "switch3"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "ap3",
+      "label": "Site 3 Access Point",
+      "checks": [
+        "ap3"
+      ],
+      "requires": [
+        "fiber13"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "vlan11-gateway",
+      "label": "ISP A WAN gateway",
+      "checks": [
+        "vlan11-gateway"
+      ],
+      "requires": [
+        "monitor-host"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "vlan11-internet",
+      "label": "Internet via ISP A WAN",
+      "checks": [
+        "vlan11-cf",
+        "vlan11-google"
+      ],
+      "requires": [
+        "vlan11-gateway"
+      ],
+      "rule": "any"
+    },
+    {
+      "id": "vlan12-gateway",
+      "label": "ISP B WAN gateway",
+      "checks": [
+        "vlan12-gateway"
+      ],
+      "requires": [
+        "fiber32"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "vlan12-internet",
+      "label": "Internet via ISP B WAN",
+      "checks": [
+        "vlan12-cf",
+        "vlan12-google"
+      ],
+      "requires": [
+        "vlan12-gateway"
+      ],
+      "rule": "any"
+    },
+    {
+      "id": "vlan101-gateway",
+      "label": "ISP A LAN gateway",
+      "checks": [
+        "vlan101-gateway"
+      ],
+      "requires": [
+        "monitor-host"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "vlan101-internet",
+      "label": "Internet via ISP A LAN",
+      "checks": [
+        "vlan101-cf",
+        "vlan101-google"
+      ],
+      "requires": [
+        "vlan101-gateway"
+      ],
+      "rule": "any"
+    },
+    {
+      "id": "vlan102-gateway",
+      "label": "ISP B LAN gateway",
+      "checks": [
+        "vlan102-gateway"
+      ],
+      "requires": [
+        "fiber32"
+      ],
+      "rule": "all"
+    },
+    {
+      "id": "vlan102-internet",
+      "label": "Internet via ISP B LAN",
+      "checks": [
+        "vlan102-cf",
+        "vlan102-google"
+      ],
+      "requires": [
+        "vlan102-gateway"
+      ],
+      "rule": "any"
+    }
+  ],
+  "paths": [
+    {
+      "id": "vlan11",
+      "label": "ISP A WAN",
+      "vlan": 11,
+      "sourceIP": "192.0.2.10",
+      "gateway": "192.0.2.1",
+      "confirmed": false,
+      "stages": [
+        "vlan11-gateway",
+        "vlan11-internet"
+      ],
+      "group": "ISP A",
+      "via": [
+        "VLAN 11",
+        "ISP A FTTx",
+        "Internet"
+      ],
+      "subnet": "192.0.2.0/25"
+    },
+    {
+      "id": "vlan12",
+      "label": "ISP B WAN",
+      "vlan": 12,
+      "sourceIP": "198.51.100.10",
+      "gateway": null,
+      "confirmed": false,
+      "stages": [
+        "vlan12-gateway",
+        "vlan12-internet"
+      ],
+      "group": "ISP B",
+      "via": [
+        "VLAN 12",
+        "ISP B FTTx",
+        "Internet"
+      ],
+      "subnet": "198.51.100.0/24"
+    },
+    {
+      "id": "vlan101",
+      "label": "ISP A LAN",
+      "vlan": 101,
+      "sourceIP": "203.0.113.10",
+      "gateway": null,
+      "confirmed": false,
+      "stages": [
+        "vlan101-gateway",
+        "vlan101-internet"
+      ],
+      "group": "ISP A",
+      "via": [
+        "VLAN 101",
+        "Router A",
+        "VLAN 11",
+        "ISP A FTTx",
+        "Internet"
+      ],
+      "subnet": "203.0.113.0/24"
+    },
+    {
+      "id": "vlan102",
+      "label": "ISP B LAN",
+      "vlan": 102,
+      "sourceIP": "192.0.2.138",
+      "gateway": null,
+      "confirmed": false,
+      "stages": [
+        "vlan102-gateway",
+        "vlan102-internet"
+      ],
+      "group": "ISP B",
+      "via": [
+        "VLAN 102",
+        "Router B",
+        "VLAN 12",
+        "ISP B FTTx",
+        "Internet"
+      ],
+      "subnet": "192.0.2.128/25"
+    }
+  ],
+  "intervalMs": 5000,
+  "physical": {
+    "chain": [
+      "switch1",
+      "fiber13",
+      "switch3",
+      "fiber32",
+      "switch2"
+    ],
+    "branches": [
+      {
+        "from": "switch1",
+        "to": "monitor-host"
+      },
+      {
+        "from": "switch3",
+        "to": "ap3"
+      }
+    ]
+  }
+}

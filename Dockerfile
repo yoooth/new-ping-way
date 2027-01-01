@@ -20,8 +20,12 @@ RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags="-s -w -X main.version=${VERSION}" \
     -o /pingway ./cmd/pingway
 
-# --- final: distroless static (nonroot) + tzdata + ca-certificates ---
-FROM gcr.io/distroless/static-debian12:nonroot
+# --- final: source-bound probes require iproute2 and iputils-ping ---
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends iproute2 iputils-ping ca-certificates tzdata \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /data && chown 65532:65532 /data
+USER 65532:65532
 COPY --from=build /pingway /pingway
 ENV GOMEMLIMIT=80MiB
 VOLUME /data

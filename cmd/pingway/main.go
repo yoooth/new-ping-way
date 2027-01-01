@@ -26,6 +26,7 @@ import (
 	"pingway.net/pingway/internal/sse"
 	"pingway.net/pingway/internal/store"
 	"pingway.net/pingway/internal/supervise"
+	"pingway.net/pingway/internal/topology"
 )
 
 // version is set at build time via -ldflags "-X main.version=...".
@@ -287,7 +288,17 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("frontend fs: %w", err)
 	}
+	var topo *topology.Monitor
+	if file := os.Getenv("TOPOLOGY_FILE"); file != "" {
+		topoCfg, err := topology.Load(file)
+		if err != nil {
+			return fmt.Errorf("topology configuration: %w", err)
+		}
+		topo = topology.New(topoCfg)
+		topo.Start(ctx)
+	}
 	server := api.NewServer(api.Options{
+		Topology:         topo,
 		Store:            st,
 		Tracker:          tracker,
 		Detector:         detector,
