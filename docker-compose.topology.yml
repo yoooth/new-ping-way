@@ -1,0 +1,22 @@
+# Linux / Raspberry Pi. Build this fork, not the original upstream image.
+services:
+  new-ping-way:
+    build:
+      context: .
+      args:
+        VERSION: 0.2.0-new.1
+    image: new-ping-way:local
+    network_mode: host
+    cap_add:
+      - NET_RAW
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Asia/Bangkok
+      TOPOLOGY_FILE: /config/topology.json
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+      - ./topology-config/home-topology.local.json:/config/topology.json:ro
+    restart: unless-stopped

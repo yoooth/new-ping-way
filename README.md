@@ -1,3 +1,7 @@
+# New Ping Way
+
+Fork of [Pingway](https://github.com/jasondcamp/pingway) adding independent multi-ISP/VLAN paths and physical fiber monitoring. See [New Ping Way configuration and deployment](docs/new-ping-way.md). The original project documentation follows.
+
 # Pingway
 
 **Continuous network path monitor.** One Docker container that pings your

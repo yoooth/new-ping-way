@@ -37,19 +37,19 @@ type PingerInfo interface {
 }
 
 type Server struct {
-	store     *store.Store
-	tracker   *live.Tracker
-	detector  *outage.Detector
-	hub       *sse.Hub
-	pinger    PingerInfo
-	speedtest SpeedtestTrigger // may be nil (disabled)
-	callprobe CallprobeInfo    // may be nil (no reflectors)
-	settings  *settings.Manager
+	store            *store.Store
+	tracker          *live.Tracker
+	detector         *outage.Detector
+	hub              *sse.Hub
+	pinger           PingerInfo
+	speedtest        SpeedtestTrigger // may be nil (disabled)
+	callprobe        CallprobeInfo    // may be nil (no reflectors)
+	settings         *settings.Manager
 	onTargetsChanged func()
-	pingMode  string
-	version   string
-	startedAt int64
-	log       *slog.Logger
+	pingMode         string
+	version          string
+	startedAt        int64
+	log              *slog.Logger
 
 	baselineMu   sync.Mutex
 	baselines    map[int64]int64
@@ -59,6 +59,7 @@ type Server struct {
 }
 
 type Options struct {
+	Topology  http.Handler // optional independent topology monitor
 	Store     *store.Store
 	Tracker   *live.Tracker
 	Detector  *outage.Detector
@@ -97,6 +98,13 @@ func NewServer(o Options) *Server {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.handleHealthz)
 	mux.HandleFunc("GET /api/status", s.handleStatus)
+	if o.Topology != nil {
+		mux.Handle("GET /api/topology", o.Topology)
+	} else {
+		mux.HandleFunc("GET /api/topology", func(w http.ResponseWriter, _ *http.Request) {
+			writeJSON(w, http.StatusOK, map[string]bool{"configured": false})
+		})
+	}
 	mux.HandleFunc("GET /api/targets", s.handleListTargets)
 	mux.HandleFunc("POST /api/targets", s.handleCreateTarget)
 	mux.HandleFunc("PUT /api/targets/{id}", s.handleUpdateTarget)
@@ -187,14 +195,14 @@ type targetStatus struct {
 }
 
 type statusResponse struct {
-	Version          string            `json:"version"`
-	PingMode         string            `json:"ping_mode"`
-	StartedAt        int64             `json:"started_at"`
-	Now              int64             `json:"now"`
-	Internet         internetStatus    `json:"internet"`
-	Targets          []targetStatus    `json:"targets"`
-	LastSpeedtest    *store.SpeedTestRow `json:"last_speedtest"`
-	SpeedtestRunning bool              `json:"speedtest_running"`
+	Version          string               `json:"version"`
+	PingMode         string               `json:"ping_mode"`
+	StartedAt        int64                `json:"started_at"`
+	Now              int64                `json:"now"`
+	Internet         internetStatus       `json:"internet"`
+	Targets          []targetStatus       `json:"targets"`
+	LastSpeedtest    *store.SpeedTestRow  `json:"last_speedtest"`
+	SpeedtestRunning bool                 `json:"speedtest_running"`
 	Callprobe        []callprobe.Snapshot `json:"callprobe,omitempty"`
 }
 
